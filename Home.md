@@ -176,6 +176,19 @@ For example, both of the expressions below can be used to find the second identi
 
 ## Defining and Running a URL
 
+You can use the JS objects to run a url and return data as a text object or a parsed, navigation JS structure.
+
+### Running a URL
+
+To run a url and return a JSON text blob, use:
+
+> !url <- "https://data.cityofnewyork.us/api/views/he7q-3hwy/rows.json?accessType=DOWNLOAD" ;
+> jsConnect fetchTextFrom: url . display ;
+
+This is a public url and returns all sorts of interesting subway information:
+
+
+
 *  calling the service
 *  GET
 *  POST
