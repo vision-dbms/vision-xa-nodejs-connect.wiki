@@ -34,7 +34,7 @@ perspectives:
 ##  The _node.vis_ file and the <b>JS</b> Class
 
 The <i>node.vis</i> file contains the protocol to create the Vision <b>JS</b>
-class designed to interact with the nodejs module.  The methods are written in
+class designed to interact with the _nodejs_ module.  The methods are written in
 Vision, but are highly stylized in a way that interfaces with the JS
 langauge and JSON objects.  (For those of you who can't read between the lines, that means that Mike named and implemented thes methods :-) ).
 The class and its methods are included with the _nodejs_ downloaded from git.
@@ -174,7 +174,7 @@ For example, both of the expressions below can be used to find the second identi
 ***
 
 
-### Defining and Running a URL
+## Defining and Running a URL
 
 *  calling the service
 *  GET
@@ -182,12 +182,7 @@ For example, both of the expressions below can be used to find the second identi
 *  Text Reponse
 *  JSON Object Response
 
-###  Navigating the JSON Object Response
+## Create and Using a Web Service
 
 
-##  Samples
-
-###  Sample Vision Calling an API
-
-###  Sample Calling Vision from Jupyter Notebook
 
