@@ -209,9 +209,9 @@ Instead of having to parse the text yourself, you can run the _fetchJSONFrom:_ m
 
 Returns the JS object and displays:
 
-> promise             JS
-> status              success
-> result              JS
+> promise             JS <br>
+> status              success <br>
+> result              JS <br>
 
 The variable _response_ references a JS object.  The _display_ message shows the status of running the url which returns the string value _success_ and returns the actual results in the object named _result_.  Navigating to that object shows:
 
@@ -242,6 +242,7 @@ displays:
 > createdAt           1365616189 <br>
 > displayType         geoRows <br>
 > downloadCount           11785 <br>
+> ... <br>
 
 ### Adding a post body
 
