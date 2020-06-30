@@ -8,7 +8,7 @@ around a single programming language, rather than different languages
 for server- and client-side scripts.
 
 The instructions for installing the [node](https://nodejs.org) module
-are available in the [README](../blob/master/README.md).  This document describes the
+are available in the [README](../blob/inprog/README.md).  This document describes the
 starter protocol provided to interact with JSON objects from Vision from two
 perspectives:
 
