@@ -247,26 +247,26 @@ displays:
 ### Adding a post body
 
 
-> #-- create a header
-> !headers <- jsConnect newObject
->   set: "Content-Type" to: "application/json" ;
+> #-- create a header <br>
+> !headers <- jsConnect newObject <br>
+>   set: "Content-Type" to: "application/json" ; <br>
 
-> #--  create a post body 
-> !body <- jsConnect newObject
->    set: "ids" toArrayFrom: ("FDS", "IBM", "MSFT") .
->    set: "items" toArrayFrom: ("id", "name", "price") .
-> ;
+> #--  create a post body  <br>
+> !body <- jsConnect newObject <br>
+>    set: "ids" toArrayFrom: ("FDS", "IBM", "MSFT") . <br>
+>    set: "items" toArrayFrom: ("id", "name", "price") . <br>
+> ; <br>
 
-> #--  create options object that supplies both header and body
-> !options <- jsConnect newObject
->    set: "method" to: "post" .
->    set: "headers" to: (headers global get: [ :URLSearchParams \.new:^my headers jsParam ]) .
->    set:  "body" to: (body global get: [ JSON stringify: ^my body jsParam ] ).
-> ;
+> #--  create options object that supplies both header and body <br>
+> !options <- jsConnect newObject <br>
+>    set: "method" to: "post" . <br>
+>    set: "headers" to: (headers global get: [ :URLSearchParams \.new:^my headers jsParam ]) . <br>
+>    set:  "body" to: (body global get: [ JSON stringify: ^my body jsParam ] ). <br>
+> ; <br>
 
-> #-- Run url with options returning text or json
-> !json <- fs fetchJSONFrom: url withOptions: options . get: [ await ] ;
-> !text <- fs fetchTextFrom: url withOptions: options . get: [ await ] ;
+> #-- Run url with options returning text or json <br>
+> !json <- fs fetchJSONFrom: url withOptions: options . get: [ await ] ; <br>
+> !text <- fs fetchTextFrom: url withOptions: options . get: [ await ] ; <br>
 
 
 
