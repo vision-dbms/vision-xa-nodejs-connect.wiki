@@ -12,21 +12,23 @@ are available in the [README](../blob/inprog/README.md).  This document describe
 starter protocol provided to interact with JSON objects from Vision from two
 perspectives:
 
-* Running a url from Vision and retrieving values from a returned JSON
-  object.  We will refer to this usage as XXX for now.
+* [Vision Connect](https://github.com/vision-dbms/vision-xa-nodejs-connect)
+   * A node.js native add-on to Vision
+   * Runs url from Vision 
+   * Returns Vision navigateable JSON object
 
-* Using Vision to create JSON data bundles which can be invoked from
-  non-Vision clients such as Python. We will refer to this usage as
-  YYY for now.
+* [Vision Server](https://github.com/vision-dbms/vision-xa-nodejs-serve) 
+   * Configurable web server implementing a simple Vision expression evaluation
+   * Invoked by Vision or non-Vision clients such as Python
+   * Uses JSON data bundles to communicate between Vision server and client
 
 
+***
 
-##  Interactive js example
+##  Simple Examples of Connect and Server
 
-{whatever that means - show how to do basics outlined in README}
 
-*  XXX quick start
-*  YYY quick start
+***
 
 
 ##  The _node.vis_ file and the <b>JS</b> Class
@@ -168,6 +170,8 @@ For example, both of the expressions below can be used to find the second identi
 
 > requestObject get: [ inputs ids at: 1 ] . printNL ; 
 
+
+***
 
 
 ### Defining and Running a URL
