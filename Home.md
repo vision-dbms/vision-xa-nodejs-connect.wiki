@@ -9,18 +9,18 @@ for server- and client-side scripts.
 
 The instructions for installing the [node](https://nodejs.org) module
 are available in the [README](../blob/inprog/README.md).  This document describes the
-starter protocol provided to interact with JSON objects from Vision from two
+starter protocol provided to interact with JSON from two
 perspectives:
 
 * [Vision Connect](https://github.com/vision-dbms/vision-xa-nodejs-connect)
    * A node.js native add-on to Vision
    * Runs url from Vision 
-   * Returns Vision navigateable JSON object
+   * Returns JSON which Vision parses into a navigateable structure
 
 * [Vision Server](https://github.com/vision-dbms/vision-xa-nodejs-serve) 
    * Configurable web server implementing a simple Vision expression evaluation
    * Invoked by Vision or non-Vision clients such as Python
-   * Uses JSON data bundles to communicate between Vision server and client
+   * Uses JSON to communicate between Vision server and client
 
 
 ***
@@ -36,7 +36,7 @@ perspectives:
 The <i>node.vis</i> file contains the protocol to create the Vision <b>JS</b>
 class designed to interact with the _nodejs_ module.  The methods are written in
 Vision, but are highly stylized in a way that interfaces with the JS
-langauge and JSON objects.  (For those of you who can't read between the lines, that means that Mike named and implemented thes methods :-) ).
+langauge and JS objects.  (For those of you who can't read between the lines, that means that Mike named and implemented thes methods :-) ).
 The class and its methods are included with the _nodejs_ downloaded from git.
 
 ### Open an External Connection
@@ -60,39 +60,39 @@ Connection_Template End
 When you run this expression, you should see a _node_ subprocess
 created and owned by your current _batchvision_ session.
 
-### Building JSON Objects
+### Building JS Objects
 
-You can create an object in Vision that can be supplied as a JSON
-object to an external environment.  JSON objects are written in key/value pairs.
+You can create an object in Vision that can be delivered as JSON
+to an external environment.  JS objects are written in key/value pairs.
 Keys must be strings, and values can be numbers, strings, arrays,
-or other JSON objects.
+or other JS objects.
 
 To create a new object use:
 
-> !jsonObject <- jsConnect newObject ;
+> !jsObject <- jsConnect newObject ;
 
-<b>jsonObject</b> represents a basic JSON object.  To add simple
+<b>jsObject</b> represents a basic JS object.  To add simple
 key/value pairs to this object, use:
 
-> jsonObject
+> jsObject
 >    set: "keyString" to: "this is a string" .
 >    set: "keyNumber" to: 123.45 .
 >  ;
 
 To look at the key/value pairs in this object use:
 
-> jsonObject display;
+> jsObject display;
 
 You can access an individual value in this object using the <i>get:</i>
 message.  The parameter to <i>get:</i> can be supplied as either a
 string or block and names the key you want to retrieve:
 
 
-> jsonObject get: "keyString"
+> jsObject get: "keyString"
 
 or
 
-> jsonObject get: [ keyString ]
+> jsObject get: [ keyString ]
 
 For simple navigations, the string form is often preferred.
 You will see later examples where the advantages of using the block
@@ -100,21 +100,21 @@ form become more obvious.
 
 You can create and name a reference to a JSON array using:
 
-> jsonObject <br>
+> jsObject <br>
 >    set: "ids" toArrayFrom: ("FDS", "IBM", "MSFT") ; <br>
-> jsonObject display ; <br>
+> jsObject display ; <br>
 
 Notice that the display prints values for atomic data types like
 number and string.  Since _ids_ references an external array object, you will just
 see an indication that the value is _JS_.  The <i>get:</i> message can
-be used to navigate to a structure within the JSON object and display
+be used to navigate to a structure within the JS object and display
 its content.
 
->  jsonObject get: "ids" . display ;
+>  jsObject get: "ids" . display ;
 
 or
 
-> jsonObject get: [ ids ] . display ;
+> jsobject get: [ ids ] . display ;
 
 Since the _ids_ object is a JSON array, the displayed output is an
 enumerated list of position/value pairs.  You can look at a specific
@@ -122,19 +122,19 @@ element in this array using the _get:_ message with an integer value
 as its parameter.  Note that the array is indexed starting at 0.  To
 see the first element, use:
 
-> jsonObject get: "ids" . get: 0
+> jsObject get: "ids" . get: 0
 
 One advantage of using the block form for the _get:_ parameter is
 that the entire library of JS functions are available as operations.
 For example, to get the length of the array and display each element, use:
 
-> !ids <- jsonObject get: "ids" ; <br>
+> !ids <- jsObject get: "ids" ; <br>
 > !length <- ids get: [ length ] ;   #<-- this is a JS function <br>
 > length sequence0 <br>
 > do: [ print ; ^my ids get: ^self . printNL ] ; <br>
 
 
-JSON objects can reference other JSON objects.  For example:
+JS objects can reference other JS objects.  For example:
 
 > !idInputs <- jsConnect newObject <br>
 >    set: "type" to: "Security" . <br>
@@ -176,7 +176,7 @@ For example, both of the expressions below can be used to find the second identi
 
 ## Defining and Running a URL
 
-You can use the JS objects to run a url and return data as a text object or a parsed, navigation JS structure.
+You can use the JS objects to run a url and return data as a JSON text object or a parsed, navigateable JS structure.
 
 ### Running a URL
 
@@ -207,13 +207,13 @@ Instead of having to parse the text yourself, you can run the _fetchJSONFrom:_ m
 > !response <- jsConnect fetchJSONFrom: url . get: [ await ] ;<br>
 > response display ;
 
-Returns the JSON object and displays:
+Returns the JS object and displays:
 
 > promise             JS
 > status              success
 > result              JS
 
-The variable _response_ references a JSON object.  The _display_ message shows the status of running the url which returns the string value _success_ and returns the actual results in the object named _result_.  Navigating to that object shows:
+The variable _response_ references a JS object.  The _display_ message shows the status of running the url which returns the string value _success_ and returns the actual results in the object named _result_.  Navigating to that object shows:
 
 > response get: "result" . display ;
 
@@ -222,7 +222,7 @@ displays:
 >  meta                JS <br>
 > data                JS <br>
 
-showing that there are two key/value pairs in the _result_ object, _meta_ and _data_, and both keys reference oother objects.  Navigating further:
+showing that there are two key/value pairs in the _result_ object, _meta_ and _data_, and both keys reference other objects.  Navigating further:
 
 > response get: [ result meta ] . display ;
 
