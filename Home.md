@@ -182,18 +182,69 @@ You can use the JS objects to run a url and return data as a text object or a pa
 
 To run a url and return a JSON text blob, use:
 
-> !url <- "https://data.cityofnewyork.us/api/views/he7q-3hwy/rows.json?accessType=DOWNLOAD" ;
-> jsConnect fetchTextFrom: url . display ;
+> !url <- "https://data.cityofnewyork.us/api/views/he7q-3hwy/rows.json?accessType=DOWNLOAD" ; <br>
+> jsConnect fetchTextFrom: url . get: [ await ] . display ; <br>
 
 This is a public url and returns all sorts of interesting subway information:
 
+> promise             JS <br>
+> status              success <br>
+> result              { <br>
+>   "meta" : { <br>
+>     "view" : { <br>
+>       "id" : "he7q-3hwy", <br>
+>       "name" : "DOITT_SUBWAY_ENTRANCE_01_13SEPT2010", <br>
+>       "averageRating" : 0, <br>
+>       "createdAt" : 1365616189, <br>
+>       "displayType" : "geoRows", <br>
+>       "downloadCount" : 11744, <br>
+>       "hideFromCatalog" : true, <br>
+> ... <br>
 
+Instead of having to parse the text yourself, you can run the _fetchJSONFrom:_ message to return a navigateable data structure:
 
-*  calling the service
-*  GET
-*  POST
-*  Text Reponse
-*  JSON Object Response
+> !url <- "https://data.cityofnewyork.us/api/views/he7q-3hwy/rows.json?accessType=DOWNLOAD" ; <br>
+> !response <- jsConnect fetchJSONFrom: url . get: [ await ] ;<br>
+> response display ;
+
+Returns the JSON object and displays:
+
+> promise             JS
+> status              success
+> result              JS
+
+The variable _response_ references a JSON object.  The _display_ message shows the status of running the url which returns the string value _success_ and returns the actual results in the object named _result_.  Navigating to that object shows:
+
+> response get: "result" . display ;
+
+displays: 
+
+>  meta                JS <br>
+> data                JS <br>
+
+showing that there are two key/value pairs in the _result_ object, _meta_ and _data_, and both keys reference oother objects.  Navigating further:
+
+> response get: [ result meta ] . display ;
+
+displays:
+
+> view   JS <br>
+
+showing that there is one key/value in this object named _view_.  Navigation further:
+
+> response get: [ result meta view ] . display ;
+
+displays:
+
+> id                  he7q-3hwy <br>
+> name                DOITT_SUBWAY_ENTRANCE_01_13SEPT2010 <br>
+> averageRating               0 <br>
+> createdAt           1365616189 <br>
+> displayType         geoRows <br>
+> downloadCount           11785 <br>
+
+### Adding a post body
+
 
 ## Create and Using a Web Service
 
