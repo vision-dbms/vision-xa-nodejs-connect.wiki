@@ -247,6 +247,30 @@ displays:
 ### Adding a post body
 
 
+> #-- create a header
+> !headers <- jsConnect newObject
+>   set: "Content-Type" to: "application/json" ;
+
+> #--  create a post body 
+> !body <- jsConnect newObject
+>    set: "ids" toArrayFrom: ("FDS", "IBM", "MSFT") .
+>    set: "items" toArrayFrom: ("id", "name", "price") .
+> ;
+
+> #--  create options object that supplies both header and body
+> !options <- jsConnect newObject
+>    set: "method" to: "post" .
+>    set: "headers" to: (headers global get: [ :URLSearchParams \.new:^my headers jsParam ]) .
+>    set:  "body" to: (body global get: [ JSON stringify: ^my body jsParam ] ).
+> ;
+
+> #-- Run url with options returning text or json
+> !json <- fs fetchJSONFrom: url withOptions: options . get: [ await ] ;
+> !text <- fs fetchTextFrom: url withOptions: options . get: [ await ] ;
+
+
+
+
 ## Create and Using a Web Service
 
 
