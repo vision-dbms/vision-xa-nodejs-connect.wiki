@@ -36,7 +36,7 @@ perspectives:
 The <i>node.vis</i> file contains the protocol to create the Vision <b>JS</b>
 class designed to interact with the _nodejs_ module.  The methods are written in
 Vision, but are highly stylized in a way that interfaces with the JS
-langauge and JS objects.  (For those of you who can't read between the lines, that means that Mike named and implemented thes methods :-) ).
+langauge and JS objects.  (For those of you who can't read between the lines, that means that Mike named and implemented these methods :-) ).
 The class and its methods are included with the _nodejs_ downloaded from git.
 
 ### Open an External Connection
@@ -114,7 +114,7 @@ its content.
 
 or
 
-> jsobject get: [ ids ] . display ;
+> jsObject get: [ ids ] . display ;
 
 Since the _ids_ object is a JSON array, the displayed output is an
 enumerated list of position/value pairs.  You can look at a specific
@@ -243,6 +243,72 @@ displays:
 > displayType         geoRows <br>
 > downloadCount           11785 <br>
 > ... <br>
+
+Let's try another one.  Here's a public url that accesses earthquake data:
+
+> !jsConnect <- JS serverByName: "Node_Fetch" ;
+> !url <- "https://soda.demo.socrata.com/resource/6yvf-kk3n.json?source=nn" ;
+> !response <- jsConnect fetchJSONFrom: url ;
+> response display ;
+
+displays:
+
+> promise             JS
+> status              success
+> result              JS
+
+Let's take a look at the value of _result_:
+
+response get: "result" . display ;
+
+displays:
+
+> 0                   JS
+> 1                   JS
+> 2                   JS
+> 3                   JS
+> ...
+
+This display indicates that the object returned in _result_ is a JS array.  To look at a specific element in the array, use:
+
+> response get: "result" . get: 0 . display ;
+
+displays:
+
+> source              nn
+> earthquake_id       nn00444821
+> magnitude           1.84
+> depth               8.9453
+> number_of_stations  12
+> region              17km ENE of Hawthorne, Nevada
+
+To get the length of the array and display some of this information for each record, use:
+
+> !count <- response get: [ result length ] ;
+> "Array contains: " print ; count print ; " elements." printNL ;
+> !result <- response get: [ result ] ;
+> count sequence0
+> do: [ !record <- ^my result get: ^self ;
+>       record get: "earthquake_id" . print: 20 ;
+>       record get: "region" . print: 40 ;
+>       record get: "magnitude" . printNL ;
+>     ] ;
+
+displays:
+
+> Array contains:       511 elements.
+> nn00444821          17km ENE of Hawthorne, Nevada           1.84
+> nn00445798          16km ENE of Hawthorne, Nevada           0.9
+> nn00446695          37km SE of Hawthorne, Nevada            1.14
+> nn00446718          38km SE of Hawthorne, Nevada            0.92
+
+
+
+
+
+
+
+
 
 ### Adding a post body
 
