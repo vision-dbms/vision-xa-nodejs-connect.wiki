@@ -183,7 +183,7 @@ You can use the JS objects to run a url and return data as a JSON text object or
 To run a url and return a JSON text blob, use:
 
 > !url <- "https://data.cityofnewyork.us/api/views/he7q-3hwy/rows.json?accessType=DOWNLOAD" ; <br>
-> jsConnect fetchTextFrom: url . get: [ await ] . display ; <br>
+> jsConnect fetchTextFrom: url . display ; <br>
 
 This is a public url and returns all sorts of interesting subway information:
 
@@ -204,7 +204,7 @@ This is a public url and returns all sorts of interesting subway information:
 Instead of having to parse the text yourself, you can run the _fetchJSONFrom:_ message to return a navigateable data structure:
 
 > !url <- "https://data.cityofnewyork.us/api/views/he7q-3hwy/rows.json?accessType=DOWNLOAD" ; <br>
-> !response <- jsConnect fetchJSONFrom: url . get: [ await ] ;<br>
+> !response <- jsConnect fetchJSONFrom: url ;<br>
 > response display ;
 
 Returns the JS object and displays:
