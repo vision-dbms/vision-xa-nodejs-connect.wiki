@@ -296,7 +296,7 @@ To get the length of the array and display some of this information for each rec
 
 displays:
 
-> Array contains:       511 elements.
+> Array contains:       511 elements. <br>
 > nn00444821          17km ENE of Hawthorne, Nevada           1.84 <br>
 > nn00445798          16km ENE of Hawthorne, Nevada           0.9 <br>
 > nn00446695          37km SE of Hawthorne, Nevada            1.14 <br>
