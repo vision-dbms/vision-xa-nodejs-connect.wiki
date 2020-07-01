@@ -168,7 +168,7 @@ For example, both of the expressions below can be used to find the second identi
 
 > requestObject get: "inputs" . get: "ids" . get: 1 . printNL ; <br>
 
-> requestObject get: [ inputs ids at: 1 ] . printNL ; 
+> requestObject get: [ inputs ids at: 1 ] . printNL ;  <br>
 
 
 ***
@@ -246,68 +246,61 @@ displays:
 
 Let's try another one.  Here's a public url that accesses earthquake data:
 
-> !jsConnect <- JS serverByName: "Node_Fetch" ;
-> !url <- "https://soda.demo.socrata.com/resource/6yvf-kk3n.json?source=nn" ;
-> !response <- jsConnect fetchJSONFrom: url ;
-> response display ;
+> !jsConnect <- JS serverByName: "Node_Fetch" ; <br>
+> !url <- "https://soda.demo.socrata.com/resource/6yvf-kk3n.json?source=nn" ; <br>
+> !response <- jsConnect fetchJSONFrom: url ; <br>
+> response display ; <br>
 
 displays:
 
-> promise             JS
-> status              success
-> result              JS
+> promise             JS <br>
+> status              success <br>
+> result              JS <br>
 
 Let's take a look at the value of _result_:
 
-response get: "result" . display ;
+response get: "result" . display ; <br>
 
 displays:
 
-> 0                   JS
-> 1                   JS
-> 2                   JS
-> 3                   JS
+> 0                   JS <br>
+> 1                   JS <br>
+> 2                   JS <br>
+> 3                   JS <br>
 > ...
 
 This display indicates that the object returned in _result_ is a JS array.  To look at a specific element in the array, use:
 
-> response get: "result" . get: 0 . display ;
+> response get: "result" . get: 0 . display ; <br>
 
 displays:
 
-> source              nn
-> earthquake_id       nn00444821
-> magnitude           1.84
-> depth               8.9453
-> number_of_stations  12
-> region              17km ENE of Hawthorne, Nevada
+> source              nn <br>
+> earthquake_id       nn00444821 <br>
+> magnitude           1.84 <br>
+> depth               8.9453 <br>
+> number_of_stations  12 <br>
+> region              17km ENE of Hawthorne, Nevada <br>
 
 To get the length of the array and display some of this information for each record, use:
 
-> !count <- response get: [ result length ] ;
-> "Array contains: " print ; count print ; " elements." printNL ;
-> !result <- response get: [ result ] ;
-> count sequence0
-> do: [ !record <- ^my result get: ^self ;
->       record get: "earthquake_id" . print: 20 ;
->       record get: "region" . print: 40 ;
->       record get: "magnitude" . printNL ;
->     ] ;
+> !count <- response get: [ result length ] ; <br>
+> "Array contains: " print ; count print ; " elements." printNL ; <br>
+> !result <- response get: [ result ] ; <br>
+> count sequence0 <br>
+> do: [ !record <- ^my result get: ^self ; <br>
+>       record get: "earthquake_id" . print: 20 ; <br>
+>       record get: "region" . print: 40 ; <br>
+>       record get: "magnitude" . printNL ; <br>
+>     ] ; <br>
 
 displays:
 
 > Array contains:       511 elements.
-> nn00444821          17km ENE of Hawthorne, Nevada           1.84
-> nn00445798          16km ENE of Hawthorne, Nevada           0.9
-> nn00446695          37km SE of Hawthorne, Nevada            1.14
-> nn00446718          38km SE of Hawthorne, Nevada            0.92
-
-
-
-
-
-
-
+> nn00444821          17km ENE of Hawthorne, Nevada           1.84 <br>
+> nn00445798          16km ENE of Hawthorne, Nevada           0.9 <br>
+> nn00446695          37km SE of Hawthorne, Nevada            1.14 <br>
+> nn00446718          38km SE of Hawthorne, Nevada            0.92 <br>
 
 
 ### Adding a post body
