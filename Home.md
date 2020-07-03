@@ -303,8 +303,7 @@ displays:
 > nn00446718          38km SE of Hawthorne, Nevada            0.92 <br>
 
 
-### Adding a post body
-
+### Adding a Post Body
 
 > #-- create a header <br>
 > !headers <- jsConnect newObject <br>
@@ -324,13 +323,20 @@ displays:
 > ; <br>
 
 > #-- Run url with options returning text or json <br>
-> !json <- fs fetchJSONFrom: url withOptions: options . get: [ await ] ; <br>
-> !text <- fs fetchTextFrom: url withOptions: options . get: [ await ] ; <br>
-
+> !json <- fs fetchJSONFrom: url withOptions: options ; <br>
+> !text <- fs fetchTextFrom: url withOptions: options ; <br>
 
 
 
 ## Creating and Using a Web Service
+
+### Setting up the Service
+
+### Adding a _vconnect_ function in PYthon
+
+###  Passing JSON Objects to and from Vision
+
+
 
 
 
