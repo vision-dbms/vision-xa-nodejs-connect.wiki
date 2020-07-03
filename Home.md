@@ -174,7 +174,7 @@ For example, both of the expressions below can be used to find the second identi
 
 You can use the JS objects to run a url and return data as a JSON text object or a parsed, navigateable JS structure.
 
-### Running a URL
+### Running a URL and Navigating the JSON Response
 
 To run a url and return a JSON text blob, use:
 
@@ -239,6 +239,7 @@ displays:
 > displayType         geoRows <br>
 > downloadCount           11785 <br>
 > ... <br>
+ 
 
 Let's try another one.  Here's a public url that accesses earthquake data:
 
