@@ -374,8 +374,8 @@ Create a file named _vconnect.py_ that includes the following.  Note that PYthon
    > response=ur.urlopen(request) <br>
    > return response.read().decode('ascii') <br>
 
-> def runvisionJSON(query):<br>
-     > return json.loads(runvision(query)) <br>
+> def runvisionJSON(query): <br>
+   > return json.loads(runvision(query)) <br>
 
 Include the following import in your python code:
 
