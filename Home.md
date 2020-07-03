@@ -23,10 +23,6 @@ perspectives:
    * Uses JSON to communicate between Vision server and client
 
 
-***
-
-##  Simple Examples of Connect and Server
-
 
 ***
 
@@ -326,6 +322,8 @@ displays:
 > !json <- fs fetchJSONFrom: url withOptions: options ; <br>
 > !text <- fs fetchTextFrom: url withOptions: options ; <br>
 
+
+***
 
 
 ## Creating and Using a Web Service
