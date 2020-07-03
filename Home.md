@@ -331,7 +331,57 @@ displays:
 
 ### Setting up the Service
 
-### Adding a _vconnect_ function in PYthon
+* Environment Variables
+
+   * setenv VisionNodeServeRoot ../software/20181106/vision-xa-nodejs-serve
+   * setenv vision_xa_nodejs_serve_http_port 10010
+
+   * setenv VxaICE 1
+
+* run node.js vision-dbsm/connect and express.js server
+
+   * cd $VisionNodeServeRoot
+   * node index &
+
+*  test access via curl
+   * curl 'http://hostname.foo.com:10010/vision/api?expression=AdminTools+totalNetworkAllocation+printWithCommasNL:18.0;'
+
+*  sessions.cfg entry
+
+> Connection_Template Begin <br>
+> Name NodeEvaluator <br>
+> Program $$(FedVisionRoot)/scripts/startFederation.cmd -u node <br>
+> Connection_Template End <br>
+
+
+### Adding some_vconnect_ functions in PYthon
+
+Create a file named _vconnect.py_ that includes the following.  Note that PYthon is indention sensitive and markdown samples are not, so this code will NOT copy-and-paste nicely into your python session.
+
+> import urllib.request as ur <br>
+> import urllib.parse as up <br>
+> import json <br>
+
+> def runvexpression(query): <br>
+   > url='http://hostname.foo.com:10010/vision/api' <br>
+   > request = url + '?expression=' + query <br>
+   > response=ur.urlopen(request) <br>
+   > return response.read().decode('ascii') <br>
+
+> def runvision(query): <br>
+   > url='http://hostname.foo.com:10010/vision/api' <br>
+   > request=ur.Request(url,up.urlencode(query).encode('ascii')) <br>
+   > response=ur.urlopen(request) <br>
+   > return response.read().decode('ascii') <br>
+
+> def runvisionJSON(query):<br>
+     > return json.loads(runvision(query)) <br>
+
+Include the following import in your python code:
+
+> import vconnect as vc
+
+
 
 ###  Passing JSON Objects to and from Vision
 
