@@ -369,29 +369,87 @@ Create a file named _vconnect.py_ that includes the following.  Note that PYthon
 > import json <br>
 
 > def runvexpression(query): <br>
-   > url='http://hostname.foo.com:10010/vision/api' <br>
-   > request = url + '?expression=' + query <br>
-   > response=ur.urlopen(request) <br>
-   > return response.read().decode('ascii') <br>
+   > &nbsp; &nbsp; url='http://hostname.foo.com:10010/vision/api' <br>
+   > &nbsp; &nbsp;request = url + '?expression=' + query <br>
+   > &nbsp; &nbsp;response=ur.urlopen(request) <br>
+   > &nbsp; &nbsp;return response.read().decode('ascii') <br>
 
 > def runvision(query): <br>
-   > url='http://hostname.foo.com:10010/vision/api' <br>
-   > request=ur.Request(url,up.urlencode(query).encode('ascii')) <br>
-   > response=ur.urlopen(request) <br>
-   > return response.read().decode('ascii') <br>
+   > &nbsp; &nbsp; url='http://hostname.foo.com:10010/vision/api' <br>
+   >  &nbsp; &nbsp; request=ur.Request(url,up.urlencode(query).encode('ascii')) <br>
+   >  &nbsp; &nbsp; response=ur.urlopen(request) <br>
+   >  &nbsp; &nbsp; return response.read().decode('ascii') <br>
 
 > def runvisionJSON(query): <br>
-   > return json.loads(runvision(query)) <br>
+   >  &nbsp; &nbsp; return json.loads(runvision(query)) <br>
 
 Include the following import in your python code:
 
 > import vconnect as vc
 
 
+###  Simple Vision Request in PYthon
+
+The PYthon code:
+
+> ################ <br>
+> ### Running a Basic Vision Expression <br>
+> ################ <br>
+>  
+> #--  Put your Vision expression inside single quotes. Use 3 quote marks to store a multi-line string <br>
+> query = ''' <br>
+> SecurityMap locateId: "FDS" . profile <br>
+> ''' <br>
+
+> #--  Call Vision to run the expression <br>
+> response = vc.runfvision({'expression' : query}) <br>
+
+> #--- Print the response <br>
+> print (response) <br>
+
+Displays:
+
+> SecurityMap entry 303075105 <br>
+> Aliases: CUSIP_303075105 | MSCITSCODE_TS66137 | PERMID_DJC0PL-S-US | SEDOL_2329770 | TICKERUS_FDS |  <br>
+
+>  * FactSet   303075105    FDS          FACTSET RESEARCH SYSTEMS INC <br>
 
 ###  Passing JSON Objects to and from Vision
 
+The PYthon code:
 
+> query = ''' <br>
 
+> !acct <- Account findId: "SP50" ; <br>
 
+> #--  Create a JS object with some key/value pairs <br>
+> !data <- JS newObject  <br>
+>    set: "id" to: acct id . <br>
+>    set: "name" to: acct name . <br>
+>    set: "count" to: acct holdings count . <br>
+>    set: "date" to: acct holdingsDate asInteger ; <br>
+>    
+> #-- Return the object as JSON    <br>
+>  JS jsObject returnJSON: data jsParam <br>
 
+> ''' <br>
+
+> #--  Call Vision to run the expression, returning a JS object <br>
+> response_json = vc.runfvisionJSON({'expression' : query}) <br>
+
+> #--- Print the response and its type <br>
+> print ("the response is of type ",  type(response_json)) <br>
+> print (response_json) <br>
+
+> #-- When we use the JSON call, the response is converted to a python dictionary <br>
+> #--   so we can access elements directly <br>
+> print("We can access pieces of the response:") <br>
+> print ("Id is: " , response_json['id'], " and name is: ", response_json['name']) <br>
+
+Displays:
+
+> the response is of type  <class 'dict'> <br>
+> {'id': 'SP50', 'name': 'S&P 500', 'count': 505, 'date': 20200702} <br>
+
+> We can access pieces of the response: <br>
+> Id is:  SP50  and name is:  S&P 500
