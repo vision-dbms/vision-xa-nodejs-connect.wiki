@@ -56,6 +56,13 @@ Connection_Template End
 When you run this expression, you should see a _node_ subprocess
 created and owned by your current _batchvision_ session.
 
+> lnewman  24191 24184  0 May18 ?        S      0:04 sshd: lnewman@pts/0 <br>
+> lnewman  24192 24191  0 May18 pts/0    Ss     0:01  \_ -csh <br>
+> lnewman  26150 24192  0 08:09 pts/0    T      0:00      \_ /home/user/lnewman/opensource/fdsbridge/software/current/vision/software/ <br>
+> lnewman  26184 26150  0 08:09 pts/0    Tl     0:00      |   <b>\_ node /home/user/lnewman/opensource/fdsbridge/software/current/vision- </b> <br>
+> lnewman  27055 24192  0 08:13 pts/0    R+     0:00      \_ ps -fu lnewman f -w <br>
+
+
 ### Building JS Objects
 
 You can create an object in Vision that can be delivered as JSON
