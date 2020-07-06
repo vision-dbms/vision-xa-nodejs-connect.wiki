@@ -60,6 +60,13 @@ created and owned by your current _batchvision_ session.
 > &nbsp; &nbsp;   \_ current/vision/software/builds/Linux/bin/batchvision <br>
 > &nbsp; &nbsp; &nbsp;  &nbsp; &nbsp; |   <b>\_ node current/vision-xa-nodejs-connect/setup.js </b> <br>
 
+The file _combined.log_ will be created or updated in your current directory with lines in the form:
+
+> { "level":"info","yargv":{"_":["-plumbed"],"":"../../software/inprog/vision-xa-nodejs-connect/setup.js"},"pid":9492," service":"vision-fetch"} <br>
+> {"level":"info","message":true,"pid":9492,"service":"vision-fetch"} <br>
+> {"level":"info","runState":"Starting","activityCount":0,"activeOfferCount":0,"passiveOfferCount":0,"listenerCount":0,"rest[],"pid":9492,"service":"vision-fetch"} <br>
+> {"level":"info","runState":"Running","activityCount":2,"activeOfferCount":1,"passiveOfferCount":0,"listenerCount":0,"rest[],"pid":9492,"service":"vision-fetch"} <br>
+
 
 
 ### Building JS Objects
@@ -202,6 +209,10 @@ This is a public url and returns all sorts of interesting subway information:
 >       "downloadCount" : 11744, <br>
 >       "hideFromCatalog" : true, <br>
 > ... <br>
+
+When you fetch a url, the file _combined.log_ will be updated in your current directory with lines in the form:
+
+> {"level":"info","url":"https://data.cityofnewyork.us/api/views/he7q-3hwy/rows.json?accessType=DOWNLOAD","options":{},"pid":9492,"service":"vision-fetch"}
 
 Instead of having to parse the text yourself, you can run the _fetchJSONFrom:_ message to return a navigateable data structure:
 
