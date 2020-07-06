@@ -232,7 +232,7 @@ displays:
 
 > view   JS <br>
 
-showing that there is one key/value in this object named _view_.  Navigation further:
+showing that there is one key/value in this object named _view_.  Navigating further:
 
 > response get: [ result meta view ] . display ;
 
