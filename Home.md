@@ -1,5 +1,7 @@
 # Connecting Vision to External Environments
 
+## **THIS PROJECT IS A WORK IN PROGRESS.   THIS STATEMENT IS IN ALL CAPS TO MAKE SURE THAT IS CLEAR!**
+
 This document describes how to incorporate a <b>Node.js</b> module to
 connect Vision with external environments.  <b>Node.js</b> is an
 open-source, cross-platform, JavaScript runtime environment.
@@ -21,7 +23,6 @@ perspectives:
    * Configurable web server implementing a simple Vision expression evaluation
    * Invoked by Vision or non-Vision clients such as Python
    * Uses JSON to communicate between Vision server and client
-
 
 
 ***
