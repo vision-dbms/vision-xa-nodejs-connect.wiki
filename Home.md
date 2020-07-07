@@ -319,26 +319,39 @@ displays:
 
 ### Adding a Post Body
 
-> #-- create a header <br>
+> !url <- "http://cts-fql-proxy.factset.io/getdata?username=LNEWMAN&serial_number=any&homecluster=3&" ;  <br>
+
+> #--  create headers object <br>
 > !headers <- jsConnect newObject <br>
 >   set: "Content-Type" to: "application/json" ; <br>
 
-> #--  create a post body  <br>
+> #--  create a post body and plug in expressions and ids  <br>
 > !body <- jsConnect newObject <br>
->    set: "ids" toArrayFrom: ("FDS", "IBM", "MSFT") . <br>
->    set: "items" toArrayFrom: ("id", "name", "price") . <br>
+>    set: "ids" toArrayFrom: ("FDS", "XOM-US", "foo", "MSFT") . <br>
+>    set: "expressions" toArrayFrom: ("PROPER_NAME","P(0,-10)" ) ; <br>
 > ; <br>
 
 > #--  create options object that supplies both header and body <br>
 > !options <- jsConnect newObject <br>
 >    set: "method" to: "post" . <br>
->    set: "headers" to: (headers global get: [ :URLSearchParams \.new:^my headers jsParam ]) . <br>
+>    set: "headers" to: (headers global get: [ :URLSearchParams \\.new:^my headers jsParam ]) . <br>
 >    set:  "body" to: (body global get: [ JSON stringify: ^my body jsParam ] ). <br>
 > ; <br>
 
-> #-- Run url with options returning text or json <br>
-> !json <- fs fetchJSONFrom: url withOptions: options ; <br>
-> !text <- fs fetchTextFrom: url withOptions: options ; <br>
+
+> !json <- jsConnect fetchJSONFrom: url withOptions: options ; <br>
+> json get: [ result data at: 0 ] . display ;  <br>
+
+> displays:
+
+> error                       0  <br>
+> request_id          FDS  <br>
+> expression          PROPER_NAME  <br>
+> values              JS  <br>
+> data_type           STRING  <br>
+> object_type         SCALAR  <br>
+> value               FactSet Research Systems Inc.  <br>
+
 
 
 ***
